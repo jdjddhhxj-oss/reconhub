@@ -1,24 +1,63 @@
-# ReconHub Studio V5 — GitHub Pages
+# ReconHub Studio V6 — Web + Desktop
 
-Aplicação estática em HTML, CSS e JavaScript, sem dependências de build. Projetada para pesquisa de fontes públicas e auditoria autorizada de evidências importadas. Não realiza varreduras de hosts nem instala ferramentas pelo navegador.
+Workspace de pesquisa pública e auditoria de ambientes próprios/autorizados. HTML, CSS e JavaScript estáticos, sem dependências de build. Mantém os 14 módulos e o armazenamento da V5, acrescentando 4 telas. Nenhum módulo executa varredura de alvos ou comandos externos automaticamente.
 
-## Publicar
-1. Crie um repositório público no GitHub (por exemplo `reconhub`).
-2. Extraia o ZIP e envie **os arquivos internos** para a raiz do repositório, incluindo `index.html`, `app.js`, `catalog.js`, `style.css` e `.nojekyll`. Não envie apenas o ZIP.
-3. Em Settings → Pages → Build and deployment, escolha Deploy from a branch, `main` e `/(root)`. Clique Save.
-4. A URL será `https://SEU-USUARIO.github.io/reconhub/` (ajuste para o nome real do repositório). Veja o status em Settings → Pages.
+## Acessar
 
-Documentação: https://docs.github.com/pt/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+- Site (quando GitHub Pages estiver habilitado): https://jdjddhhxj-oss.github.io/reconhub/
+- Configuração: https://github.com/jdjddhhxj-oss/reconhub/settings/pages — Deploy from a branch, main, /(root), Save.
+- Download Windows: https://github.com/jdjddhhxj-oss/reconhub/archive/refs/heads/main.zip
 
-## Teste local
-Com Python instalado, abra o terminal na pasta extraída e execute `python -m http.server 8000 --bind 127.0.0.1`. Abra http://localhost:8000. O site publicado não necessita de Python.
+## V6
 
-## Módulos
-14 telas: dashboard, dorks, builder, knowledge base, CVE intelligence, escopo, evidências, SBOM, pipeline, metodologia, notas, ferramentas, utilidades, histórico/backup. Acervo herdado: 72 consultas, 11 operadores, 24 ferramentas, 20 guias e 28 tópicos.
+| Módulo | Implementação |
+|---|---|
+| Dashboard PRO | 6 indicadores, busca universal, atividade, progresso e Ctrl+K |
+| Dork Library | 1.000 consultas únicas: 72 anteriores + 928 modelos de documentação gerados por combinação de temas, domínios e operadores; filtros, paginação, favoritos, JSON, links de busca |
+| Tool Center | 300 referências distintas de software (segurança, análise, desenvolvimento seguro, infraestrutura, testes, monitoramento, utilidades) |
+| Online Tools | 41 recursos curados, categorias e descoberta por links |
+| Wiki | 20 guias, 28 tópicos, 72 temas no mapa de estudo e criação de notas |
+| CVE Intelligence | NVD, EPSS, CISA KEV por CVE individual e OSV por pacote/versão exata; histórico, exportação |
+| Pipeline | Etapas locais reordenáveis por drag-and-drop ou botões; modelos e resultados JSON |
+| Notes PRO | Filtros de projeto/status, edição, prévia Markdown básica segura, exportação |
+| Knowledge Graph | Até 20 notas e 28 relações de projeto, tags e CVEs; SVG e exportação |
+| AI Assistant | Gerador de prompts no Pages; inferência opcional via Ollama no desktop |
+| PWA | Manifesto, ícone, service worker e cache dos arquivos estáticos |
+| Desktop | Launcher Windows e servidor Python em 127.0.0.1:8765; não é um EXE |
 
-## Dados e limitações
-- Notas, favoritos, checklist, histórico e escopo são guardados no localStorage do navegador, sem criptografia ou sincronização. Não armazene segredos. Exporte o backup JSON e as notas Markdown antes de limpar dados. O backup é uma exportação, não há importador nesta versão.
-- Os módulos locais de revisão não enviam evidências a servidores. Links externos e consultas CVE enviam as informações de pesquisa ao provedor indicado. EPSS/NVD usam APIs públicas por identificador; disponibilidade e CORS dependem dos provedores. CISA KEV e CVE.org são links de referência; não há consulta OSV automática nesta edição.
-- O pipeline web integra HTTP, cloud e SBOM, não é a CLI da V4. Não há execução de ferramentas, crawler autônomo, revisão de arquivos locais, JWT ou análise estática Python no navegador. Utilize a V4 local para esses recursos. O SQLite da V4 não é importado automaticamente.
-- A ausência de cabeçalhos e configurações autodeclaradas são itens para revisão, não vulnerabilidades confirmadas. Use o hub somente dentro do escopo autorizado.
-- O catálogo é uma adaptação dos dados da V4, com links para as respectivas fontes. Referências: https://payloadplayground.com/cheatsheets/osint-recon e https://mavericknerd.github.io/knowledgebase/BugBountyRecon/.
+As 928 novas consultas são modelos gerados, não pesquisas cujos resultados foram verificados. Os 300 projetos têm URLs distintas no catálogo; a disponibilidade e manutenção de cada link não foram verificadas individualmente. O catálogo contém utilitários de engenharia além de ferramentas de cibersegurança. A biblioteca evita consultas direcionadas a credenciais e arquivos confidenciais de terceiros.
+
+## Windows
+
+1. Instale Python 3.10+.
+2. Extraia o ZIP inteiro.
+3. Execute INICIAR_WINDOWS.cmd ou, no terminal, python desktop.py.
+4. Abra http://127.0.0.1:8765/ se não abrir automaticamente. Para encerrar use Ctrl+C.
+
+O launcher serve apenas arquivos estáticos permitidos no loopback. Não instala dependências, ferramentas de auditoria ou modelos automaticamente. É possível instalar a PWA pelo navegador, se suportado.
+
+### IA opcional
+
+Instale Ollama por https://ollama.com/ e inicie o serviço local. Instale separadamente um modelo de sua escolha (por exemplo, llama3.2). No módulo AI Assistant informe o nome do modelo, revise a pergunta e clique em Executar IA local. O servidor encaminha exclusivamente para http://127.0.0.1:11434/api/chat, sem proxy remoto ou redirecionamentos. As respostas do modelo podem estar incorretas; valide em documentação oficial. Não inclua segredos nas perguntas. No GitHub Pages, use apenas o gerador de prompts.
+
+## Offline e dados
+
+O cache é limitado aos assets estáticos do aplicativo. A primeira visita necessita conexão; buscas externas e consultas CVE também. A instalação depende do navegador. Notas, favoritos, escopo e metodologia preservam a chave localStorage da V5, enquanto a V6 usa uma chave adicional para tema, CVEs e workflows. Web e desktop têm origens separadas. Não há sincronização, criptografia ou importador automático de backup. Exporte JSON/Markdown regularmente. Dados locais não são enviados a serviços externos, exceto informações que o usuário explicitamente consulta nos provedores ou envia à IA local.
+
+## Limitações
+
+- As APIs podem bloquear requisições por CORS ou limites de uso; fontes indisponíveis são identificadas sem simular resultados.
+- CVSS, EPSS e KEV são indicadores, não confirmação de vulnerabilidade no ativo.
+- O pipeline visual é sequencial e reordenável, não um editor DAG com ramificações e execução de comandos.
+- Prévia Markdown básica (títulos, listas simples, blocos de código); não renderiza HTML.
+- A edição Windows é uma aplicação web local, não um instalador nativo.
+- Não inclua credenciais, chaves privadas ou dados confidenciais no repositório público.
+- Testes de navegador, APIs reais, instalação Windows e inferência local exigem validação no ambiente final.
+
+## Referências
+
+- https://payloadplayground.com/cheatsheets/osint-recon
+- https://mavericknerd.github.io/knowledgebase/BugBountyRecon/
+- https://owasp.org/www-project-web-security-testing-guide/
+- https://google.github.io/osv.dev/post-v1-query/
+- https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/
