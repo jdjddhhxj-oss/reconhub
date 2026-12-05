@@ -63,3 +63,10 @@ O cache é limitado aos assets estáticos do aplicativo. A primeira visita neces
 - https://owasp.org/www-project-web-security-testing-guide/
 - https://google.github.io/osv.dev/post-v1-query/
 - https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/
+
+
+## Telegram Recon Search
+
+No GitHub Pages, abra o módulo no menu: gere pesquisas site:t.me em cinco buscadores, exporte a configuração do Actor, ou importe o dataset JSON da Apify. Filtre canais/grupos, inscritos e texto; remova duplicatas e exporte CSV/JSON. A busca gratuita abre os mecanismos externos; não coleta automaticamente. A importação verifica o formato, não a disponibilidade online.
+
+Para execução automática opcional no Windows, configure a variável de ambiente APIFY_TOKEN em um terminal privado (não salve o token no código ou no GitHub). No CMD, use `set /p APIFY_TOKEN=Token Apify: ` e depois `INICIAR_WINDOWS.cmd`. O token permanece no processo local, não no navegador. Obtenha-o em https://console.apify.com/settings/integrations. No módulo, informe assuntos e limite de cobrança (US$ 0,05–5,00) e confirme a execução paga. O Actor usa dados públicos e valida canais/grupos; não coleta perfis pessoais ou convites privados. A tarifa informada é de até US$ 0,003 por resultado mais uso da plataforma; consulte os preços atuais. Se a conexão falhar, confira a execução na Apify antes de repetir. Nenhuma execução ocorre sem confirmação do usuário.
