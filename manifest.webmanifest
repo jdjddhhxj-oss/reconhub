@@ -1,13 +1,13 @@
 {
-  "name": "ReconHub Studio V6",
+  "name": "ReconHub Studio V6.1",
   "short_name": "ReconHub",
   "description": "Pesquisa e auditoria de segurança",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b101b",
-  "theme_color": "#0b101b",
+  "background_color": "#101a28",
+  "theme_color": "#101a28",
   "lang": "pt-BR",
   "icons": [
     {
