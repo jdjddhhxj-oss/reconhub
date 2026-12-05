@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent
 PORT = 8765
 HOST = f"127.0.0.1:{PORT}"
 STATIC = {"index.html", "style.css", "v6.css", "catalog.js", "v6-data.js", "dork-index.js",
-          "app.js", "v6.js", "telegram-search.js", "manifest.webmanifest", "icon.svg", "sw.js"}
+          "app.js", "v6.js", "telegram-search.js", "console.js", "console.css", "manifest.webmanifest", "icon.svg", "sw.js"}
 TASKS = {
     "Explicar CVE": "Explique o registro e as correções sem instruções de exploração.",
     "Relatório": "Estruture observação, evidência, impacto confirmado, limitações e correções.",
