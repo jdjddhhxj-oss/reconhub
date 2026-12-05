@@ -75,3 +75,8 @@ Para execução automática opcional no Windows, configure a variável de ambien
 ## V7 — Console Edition
 
 Layout original inspirado na organização do [Pentestcheatsheet / RedConsole](https://github.com/anshu19981/Pentestcheatsheet), com barra superior, busca global (Ctrl+K), menu lateral responsivo, lista compacta ou cards e tema navy/claro. Online Tools combina o catálogo anterior com ferramentas multitemáticas e consultas externas para descobrir aplicações no navegador. A pesquisa externa não é um crawler nem um índice exclusivo próprio. Os módulos existentes, chaves de armazenamento e integração local opcional Apify permanecem. Links externos podem exigir conta ou pagamento; a disponibilidade de cada ferramenta pode mudar.
+
+
+## V7.1 — Shell Generator e Hack Recon Tips
+
+Shell Generator cria 10 modelos de diagnóstico Bash/PowerShell (TLS requer Bash e OpenSSL), com validação de parâmetros, prévia, cópia e download. Não executa comandos nem gera shells reversas ou payloads. Hack Recon Tips oferece 30 dicas, pesquisa, referências e exportação JSON. Ambos funcionam offline após carregamento do PWA. Use consultas de rede somente em ambientes próprios ou autorizados. As dependências variam conforme o sistema.
