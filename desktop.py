@@ -5,6 +5,7 @@ import re
 import threading
 import urllib.request
 import webbrowser
+from telegram_actor import handle_telegram
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -13,7 +14,7 @@ ROOT = Path(__file__).resolve().parent
 PORT = 8765
 HOST = f"127.0.0.1:{PORT}"
 STATIC = {"index.html", "style.css", "v6.css", "catalog.js", "v6-data.js", "dork-index.js",
-          "app.js", "v6.js", "manifest.webmanifest", "icon.svg", "sw.js"}
+          "app.js", "v6.js", "telegram-search.js", "manifest.webmanifest", "icon.svg", "sw.js"}
 TASKS = {
     "Explicar CVE": "Explique o registro e as correções sem instruções de exploração.",
     "Relatório": "Estruture observação, evidência, impacto confirmado, limitações e correções.",
@@ -58,7 +59,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         # Explicit same-origin request only; no CORS or arbitrary proxy destinations.
         if (not self.trusted_host() or self.headers.get("Origin") != "http://" + HOST
-                or self.path != "/api/assistant"):
+                or self.path not in ("/api/assistant", "/api/telegram")):
             self.send_error(403)
             return
         try:
@@ -68,6 +69,8 @@ class Handler(BaseHTTPRequestHandler):
             if not 0 < size <= 64000:
                 raise ValueError("Tamanho inválido")
             payload = json.loads(self.rfile.read(size))
+            if self.path == "/api/telegram":
+                return handle_telegram(self, payload)
             mode, model, question = (payload.get(k, "") for k in ("mode", "model", "question"))
             if mode not in TASKS or not isinstance(model, str) or not re.fullmatch(r"[A-Za-z0-9_.:/-]{1,100}", model):
                 raise ValueError("Tarefa ou modelo inválido")
