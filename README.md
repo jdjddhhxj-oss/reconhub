@@ -1,4 +1,4 @@
-# ReconHub Studio V6.1 — Navy Edition
+# ReconHub Studio V6.2 — Navy Edition
 
 Tema azul-marinho e cinza-azulado, interface discreta, dashboard com indicadores organizados, navegação refinada, modo claro e escuro. Mantém os recursos da V6 e o armazenamento das versões anteriores.
 
@@ -15,7 +15,7 @@ Workspace de pesquisa pública e auditoria de ambientes próprios/autorizados. H
 | Módulo | Implementação |
 |---|---|
 | Dashboard PRO | 6 indicadores, busca universal, atividade, progresso e Ctrl+K |
-| Dork Library | 1.000 consultas únicas: 72 anteriores + 928 modelos de documentação gerados por combinação de temas, domínios e operadores; filtros, paginação, favoritos, JSON, links de busca |
+| Dork Library | 15.001.000 consultas disponíveis: 1.000 anteriores + 15.000.000 modelos virtuais; filtros, paginação, favoritos, JSON por página, links de busca |
 | Tool Center | 300 referências distintas de software (segurança, análise, desenvolvimento seguro, infraestrutura, testes, monitoramento, utilidades) |
 | Online Tools | 41 recursos curados, categorias e descoberta por links |
 | Wiki | 20 guias, 28 tópicos, 72 temas no mapa de estudo e criação de notas |
@@ -27,7 +27,7 @@ Workspace de pesquisa pública e auditoria de ambientes próprios/autorizados. H
 | PWA | Manifesto, ícone, service worker e cache dos arquivos estáticos |
 | Desktop | Launcher Windows e servidor Python em 127.0.0.1:8765; não é um EXE |
 
-As 928 novas consultas são modelos gerados, não pesquisas cujos resultados foram verificados. Os 300 projetos têm URLs distintas no catálogo; a disponibilidade e manutenção de cada link não foram verificadas individualmente. O catálogo contém utilitários de engenharia além de ferramentas de cibersegurança. A biblioteca evita consultas direcionadas a credenciais e arquivos confidenciais de terceiros.
+O índice virtual V6.2 combina 100 temas × 25 fontes de documentação × 10 tipos de conteúdo × 5 modos × 120 meses (2017–2026), totalizando 15.000.000 novos modelos. Os 1.000 registros anteriores ficam em uma coleção separada; favoritos antigos são preservados. São consultas geradas sob demanda, não resultados encontrados ou validados. Apenas 24 registros são carregados por página, com salto direto e exportação da página ou favoritos. Os filtros por tema/categoria, fonte, tipo, formato e data funcionam sem percorrer milhões de registros. A busca universal continua cobrindo o acervo anterior; a busca especializada cobre o índice virtual. Nenhuma pesquisa é enviada automaticamente. Os modelos podem retornar resultados vazios e os operadores variam entre buscadores. Os 300 projetos têm URLs distintas no catálogo; a disponibilidade e manutenção de cada link não foram verificadas individualmente. O catálogo contém utilitários de engenharia além de ferramentas de cibersegurança. A biblioteca evita consultas direcionadas a credenciais e arquivos confidenciais de terceiros.
 
 ## Windows
 
