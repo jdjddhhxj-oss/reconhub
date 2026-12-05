@@ -1,4 +1,6 @@
-# ReconHub Studio V6 — Web + Desktop
+# ReconHub Studio V6.1 — Navy Edition
+
+Tema azul-marinho e cinza-azulado, interface discreta, dashboard com indicadores organizados, navegação refinada, modo claro e escuro. Mantém os recursos da V6 e o armazenamento das versões anteriores.
 
 Workspace de pesquisa pública e auditoria de ambientes próprios/autorizados. HTML, CSS e JavaScript estáticos, sem dependências de build. Mantém os 14 módulos e o armazenamento da V5, acrescentando 4 telas. Nenhum módulo executa varredura de alvos ou comandos externos automaticamente.
 
