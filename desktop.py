@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parent
 PORT = 8765
 HOST = f"127.0.0.1:{PORT}"
-STATIC = {"index.html", "style.css", "v6.css", "catalog.js", "v6-data.js",
+STATIC = {"index.html", "style.css", "v6.css", "catalog.js", "v6-data.js", "dork-index.js",
           "app.js", "v6.js", "manifest.webmanifest", "icon.svg", "sw.js"}
 TASKS = {
     "Explicar CVE": "Explique o registro e as correções sem instruções de exploração.",
